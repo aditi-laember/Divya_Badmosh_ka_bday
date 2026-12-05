@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>from aditi😝 — Divya's Countdown</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #dff0ff 0%, #c4e2ff 50%, #a9d2fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+            color: #102a43;
+        }
+
+        .retro-window {
+            width: 100%;
+            max-width: 420px;
+            background: #f4f9ff;
+            border: 2.5px solid #2b6cb0;
+            border-radius: 18px;
+            box-shadow: 0 14px 32px rgba(24, 78, 138, 0.22), inset 0 1px 0 #ffffff;
+            overflow: hidden;
+        }
+
+        /* Retro Title Bar */
+        .title-bar {
+            background: linear-gradient(90deg, #1e4e8c 0%, #3182ce 100%);
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ffffff;
+            border-bottom: 2px solid #1a365d;
+        }
+
+        .win-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .dot.red { background: #fc8181; }
+        .dot.yellow { background: #f6e05e; }
+        .dot.green { background: #68d391; }
+
+        .win-title {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+
+        .step-badge {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .window-body {
+            padding: 22px 18px;
+            text-align: center;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeSlide 0.28s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sticker-box {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 14px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #ffffff, #dceeff);
+            border: 2px solid #90cdf4;
+            box-shadow: 0 6px 16px rgba(49, 130, 206, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        h2 {
+            font-size: 18.5px;
+            color: #153e75;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .sub-copy {
+            font-size: 13.5px;
+            color: #334e68;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3182ce 0%, #1e4e8c 100%);
+            color: #ffffff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(30, 78, 140, 0.25);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-tease {
+            background: #e6f2ff;
+            color: #1e4e8c;
+            border: 1.5px solid #90cdf4;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .tease-note {
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2b6cb0;
+            min-height: 18px;
+        }
+
+        /* Quiz Styling */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #90cdf4;
+            background: #ffffff;
+            color: #102a43;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .option-btn:hover {
+            background: #ebf8ff;
+            border-color: #3182ce;
+        }
+
+        .option-btn.correct {
+            background: #c6f6d5;
+            border-color: #2f855a;
+            color: #1c4532;
+        }
+
+        .option-btn.wrong {
+            background: #fed7d7;
+            border-color: #c53030;
+            color: #742a2a;
+        }
+
+        .feedback-box {
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 10px 12px;
+            border-radius: 11px;
+            background: #e6f2ff;
+            color: #153e75;
+            margin-bottom: 12px;
+            display: none;
+            line-height: 1.45;
+        }
+
+        /* Letter Card */
+        .letter-box {
+            background: #ffffff;
+            border: 1.5px solid #90cdf4;
+            border-radius: 14px;
+            padding: 16px 14px;
+            text-align: left;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #102a43;
+            margin-bottom: 16px;
+        }
+
+        .shayari-box {
+            margin: 12px 0;
+            padding: 12px;
+            border-left: 3.5px solid #3182ce;
+            background: #f0f7ff;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            color: #153e75;
+            white-space: pre-line;
+            font-size: 12.5px;
+        }
+
+        .btn-next {
+            display: none;
+            width: 100%;
+        }
+
+        .btn-next.show {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="retro-window">
+        <div class="title-bar">
+            <div class="win-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <span class="win-title" id="winTitle">from aditi😝</span>
+            <span class="step-badge" id="stepBadge">1 / 4</span>
+        </div>
+
+        <div class="window-body">
+            <!-- STEP 1 -->
+            <div class="screen active" id="screen1">
+                <div class="sticker-box">💙</div>
+                <h2>10 MORE DAYS LEFT FOR UR BIRTHDAY BESTIE</h2>
+                <p class="sub-copy">
+                    10 din baad mere badmosh ka bday hai yayyyy😝🥳🥳😘💖❣💥💥🧿💋💋❤💫🌠🔫
+                </p>
+                <div class="btn-row">
+                    <button class="btn-primary" id="yesBtn">YES, OPEN IT!</button>
+                    <button class="btn-tease" id="noBtn">NO?</button>
+                </div>
+                <div class="tease-note" id="teaseNote"></div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="screen" id="screen2">
+                <div class="sticker-box">🗝️</div>
+                <h2>Bestie Rule Check #1</h2>
+                <p class="sub-copy">
+                    WHAT IS THE MEANING OF RAZA😝
+                </p>
+                <div class="options-list" id="q1Options">
+                    <button class="option-btn" data-ans="wrong">A) Official Form Approval</button>
+                    <button class="option-btn" data-ans="correct">B) Permission</button>
+                    <button class="option-btn" data-ans="wrong">C) Asking The Whole Crowd</button>
+                    <button class="option-btn" data-ans="wrong">D) Waiting Until Next Year</button>
+                </div>
+                <div class="feedback-box" id="q1Feedback"></div>
+                <button class="btn-primary btn-next" id="toQ2Btn">Next Memory Question →</button>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="screen" id="screen3">
+                <div class="sticker-box">📜</div>
+                <h2>Memory Check #2</h2>
+                <p class="sub-copy">
+                    Quick throwback! How many <strong>pages of shayari</strong> did I write for you?
+                </p>
+                <div class="options-list" id="q2Options">
+                    <button class="option-btn" data-ans="wrong">A) Half a napkin</button>
+                    <button class="option-btn" data-ans="wrong">B) 10 whole novels</button>
+                    <button class="option-btn" data-ans="correct">C) 2 pages</button>
+                    <button class="option-btn" data-ans="wrong">D) Zero pages</button>
+                </div>
+                <div class="feedback-box" id="q2Feedback"></div>
+                <button class="btn-primary btn-next" id="toLetterBtn">Open Note →</button>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="screen" id="screen4">
+                <div class="sticker-box">👑</div>
+                <h2>Day 10 Note</h2>
+                <div class="letter-box">
+                    <p>
+                        Hi divya... this me your bestie Aditi... finally ab aapke bday ko sirf 10 din aur bache hai yayyy 🥳🥳🥳🔫💥 finally mere badmosh ka bday aa raha hai.... ab aap 16 saal ke ho jaaoge yayyy💥💥🥳🥳🧿🧿 parrrtyyy tho banti hai
+                    </p>
+                    <div class="shayari-box">Har chhoti aur bewajah baat par hum has jaate hain,
+Ek hi nazar mein saara matlab samajh jaate hain.
+Duniya ke liye chahe hum thode paagal se lagein,
+Par sacchi dosti ka har raaz aise hi nibhaate hain.</div>
+                </div>
+                <button class="btn-primary" style="width: 100%;" id="replayBtn">Replay Day 10</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const screens = {
+            1: document.getElementById('screen1'),
+            2: document.getElementById('screen2'),
+            3: document.getElementById('screen3'),
+            4: document.getElementById('screen4')
+        };
+
+        const winTitle = document.getElementById('winTitle');
+        const stepBadge = document.getElementById('stepBadge');
+
+        const titles = {
+            1: 'from aditi😝',
+            2: 'U BETTER ANSWER THIS RIGHT🔫💥',
+            3: 'my love for u😘❤',
+            4: '10 more days🥳🥳🥳'
+        };
+
+        function goToStep(stepNum) {
+            Object.values(screens).forEach(s => s.classList.remove('active'));
+            screens[stepNum].classList.add('active');
+            winTitle.textContent = titles[stepNum];
+            stepBadge.textContent = `${stepNum} / 4`;
+        }
+
+        // Step 1: Teasing NO button
+        const noBtn = document.getElementById('noBtn');
+        const teaseNote = document.getElementById('teaseNote');
+        const noPhrases = [
+            'No? Really? Try again 😂',
+            'Error 404: "No" not allowed for Day 10!',
+            'You know you wanna click YES 💙',
+            'Okay fine, just tap YES already!'
+        ];
+        let noCount = 0;
+
+        noBtn.addEventListener('click', () => {
+            teaseNote.textContent = noPhrases[noCount % noPhrases.length];
+            noCount++;
+            noBtn.style.transform = `translateX(${(noCount % 2 === 0 ? 1 : -1) * 10}px)`;
+        });
+
+        document.getElementById('yesBtn').addEventListener('click', () => {
+            teaseNote.textContent = '';
+            goToStep(2);
+        });
+
+        // Step 2: Raza quiz
+        const q1Feedback = document.getElementById('q1Feedback');
+        const toQ2Btn = document.getElementById('toQ2Btn');
+        document.querySelectorAll('#q1Options .option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#q1Options .option-btn').forEach(b => {
+                    b.classList.remove('correct', 'wrong');
+                });
+                q1Feedback.style.display = 'block';
+                if (btn.dataset.ans === 'correct') {
+                    btn.classList.add('correct');
+                    q1Feedback.textContent = 'Spot on! "Raza" = Permission!';
+                    toQ2Btn.classList.add('show');
+                } else {
+                    btn.classList.add('wrong');
+                    q1Feedback.textContent = 'Nope! Think about what "Raza" means!';
+                }
+            });
+        });
+
+        toQ2Btn.addEventListener('click', () => goToStep(3));
+
+        // Step 3: 2 pages of shayari quiz
+        const q2Feedback = document.getElementById('q2Feedback');
+        const toLetterBtn = document.getElementById('toLetterBtn');
+        document.querySelectorAll('#q2Options .option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#q2Options .option-btn').forEach(b => {
+                    b.classList.remove('correct', 'wrong');
+                });
+                q2Feedback.style.display = 'block';
+                if (btn.dataset.ans === 'correct') {
+                    btn.classList.add('correct');
+                    q2Feedback.textContent = '2 pages! You remembered!';
+                    toLetterBtn.classList.add('show');
+                } else {
+                    btn.classList.add('wrong');
+                    q2Feedback.textContent = 'Not quite! Try again!';
+                }
+            });
+        });
+
+        toLetterBtn.addEventListener('click', () => goToStep(4));
+
+        // Replay
+        document.getElementById('replayBtn').addEventListener('click', () => {
+            noCount = 0;
+            noBtn.style.transform = 'none';
+            teaseNote.textContent = '';
+            q1Feedback.style.display = 'none';
+            q2Feedback.style.display = 'none';
+            toQ2Btn.classList.remove('show');
+            toLetterBtn.classList.remove('show');
+            document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+            goToStep(1);
+        });
+    </script>
+</body>
+</html>
